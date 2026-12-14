@@ -7,7 +7,7 @@ Version: 0.0.1
 Schema for AgriPhytosanitary entity. Phytosanitary means relating to the health of plants
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.Agrifood/AgriPhytosanitary/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.Agrifood/AgriPhytosanitary/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.Agrifood/blob/master/AgriPhytosanitary/doc/spec.md)
 
