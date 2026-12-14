@@ -1,52 +1,87 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Carcass: 
-      $ref: "https://smart-data-models.github.io/dataModel.Agrifood/Carcass/model.yaml#/Carcass"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Agrifood/Carcass/swagger.yaml
 info:
-  description:  |
-    Object modelling a carcass of an animal for a livestock farm.
   title: Carcass
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Carcass
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Agrifood/Carcass/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Agrifood/Carcass/examples/example-normalized.jsonld"
+  description: Object modelling a carcass of an animal for a livestock farm.
+  version: 0.0.1
+externalDocs:
+  description: Carcass data model
+  url: https://github.com/smart-data-models/dataModel.Agrifood/tree/master/Carcass
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getCarcassEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Carcass
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Carcass'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Agrifood/Carcass/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Carcass:ca3f1295-500c-4aa3-b745-d143097d5c01
+                    type: Carcass
+                    date: '2022-01-01T01:20:00Z'
+                    animal: urn:ngsi-ld:Animal:ca3f1295-500c-4aa3-b745-d143097d5c01
+                    initialWeight: 389
+                    weight: 234
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.Agrifood/context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Agrifood/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Agrifood/Carcass/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Carcass:ca3f1295-500c-4aa3-b745-d143097d5c01
+                    type: Carcass
+                    date:
+                      type: Property
+                      value:
+                        '@type': Date-time
+                        '@value': '2022-01-01T01:20:00Z'
+                    animal:
+                      type: Relationship
+                      object: urn:ngsi-ld:Animal:ca3f1295-500c-4aa3-b745-d143097d5c01
+                    initialWeight:
+                      type: Property
+                      value: 389
+                    weight:
+                      type: Property
+                      value: 234
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.Agrifood/context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Agrifood/master/context.jsonld
+components:
+  schemas:
+    Carcass:
+      $ref: https://smart-data-models.github.io/dataModel.Agrifood/Carcass/model.yaml#/Carcass

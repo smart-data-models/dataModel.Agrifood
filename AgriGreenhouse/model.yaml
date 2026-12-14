@@ -1,5 +1,5 @@
 AgriGreenhouse:
-  description: 'This entity contains a harmonised description of the conditions recorded within a generic greenhouse, a type of AgriParcel.'
+  description: This entity contains a harmonised description of the conditions recorded within a generic greenhouse, a type of AgriParcel.
   properties:
     alternateName:
       description: An alternative name for this item
@@ -108,7 +108,7 @@ AgriGreenhouse:
               type: Property
         description: Unique identifier of the entity
         x-ngsi:
-          type: Property
+          type: Relationship
       type: array
       x-ngsi:
         type: Relationship
@@ -130,7 +130,7 @@ AgriGreenhouse:
       x-ngsi:
         type: Relationship
     hasDevice:
-      description: 'Reference to the IoT devices associated with this greenhouse i.e. sensors, controls'
+      description: Reference to the IoT devices associated with this greenhouse i.e. sensors, controls
       items:
         anyOf:
           - description: Identifier format of any NGSI entity
@@ -147,7 +147,7 @@ AgriGreenhouse:
               type: Property
         description: Unique identifier of the entity
         x-ngsi:
-          type: Property
+          type: Relationship
       type: array
       x-ngsi:
         model: http://schema.org/URL
@@ -170,7 +170,7 @@ AgriGreenhouse:
               type: Property
         description: Unique identifier of the entity
         x-ngsi:
-          type: Property
+          type: Relationship
       type: array
       x-ngsi:
         type: Relationship
@@ -207,7 +207,7 @@ AgriGreenhouse:
             type: Property
       description: Unique identifier of the entity
       x-ngsi:
-        type: Property
+        type: Relationship
     leafTemperature:
       description: The average leaf temperature nominally in degrees centigrade
       type: number
@@ -254,7 +254,7 @@ AgriGreenhouse:
               type: Property
         description: Unique identifier of the entity
         x-ngsi:
-          type: Property
+          type: Relationship
       type: array
       x-ngsi:
         type: Property
@@ -310,7 +310,7 @@ AgriGreenhouse:
       x-ngsi:
         type: Property
     source:
-      description: 'A sequence of characters giving the original source of the entity data as a URL. Recommended to be the fully qualified domain name of the source provider, or the URL to the source object'
+      description: A sequence of characters giving the original source of the entity data as a URL. Recommended to be the fully qualified domain name of the source provider, or the URL to the source object
       type: string
       x-ngsi:
         type: Property
@@ -326,9 +326,9 @@ AgriGreenhouse:
     - type
     - hasAgriParcelParent
   type: object
-  x-derived-from: ""
-  x-disclaimer: 'Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2024 Contributors to Smart Data Models Program'
+  x-derived-from: ''
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
   x-license-url: https://github.com/smart-data-models/dataModel.Agrifood/blob/master/AgriGreenhouse/LICENSE.md
   x-model-schema: https://smart-data-models.github.io/dataModel.Agrifood/AgriGreenhouse/schema.json
-  x-model-tags: ""
+  x-model-tags: ''
   x-version: 0.0.4

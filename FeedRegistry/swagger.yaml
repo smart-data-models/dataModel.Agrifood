@@ -1,52 +1,95 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    FeedRegistry: 
-      $ref: "https://smart-data-models.github.io/dataModel.Agrifood/FeedRegistry/model.yaml#/FeedRegistry"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Agrifood/FeedRegistry/swagger.yaml
 info:
-  description:  |
-    Object modelling a feed registry for a livestock farm.
   title: FeedRegistry
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - FeedRegistry
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Agrifood/FeedRegistry/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Agrifood/FeedRegistry/examples/example-normalized.jsonld"
+  description: Object modelling a feed registry for a livestock farm.
+  version: 0.0.1
+externalDocs:
+  description: FeedRegistry data model
+  url: https://github.com/smart-data-models/dataModel.Agrifood/tree/master/FeedRegistry
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getFeedRegistryEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - FeedRegistry
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/FeedRegistry'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Agrifood/FeedRegistry/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:FeedRegistry:ca3f1295-500c-4aa3-b745-d143097d5c01
+                    type: FeedRegistry
+                    name: Biona tacos Campero Vacuno 40 kg
+                    date: '2022-01-01T01:20:00Z'
+                    farm: urn:ngsi-ld:AgriFarm:72d9fb43-53f8-4ec8-a33c-fa931360259a
+                    amount: 1230
+                    supplier: GEPISA
+                    deliveryNote: Primera entrega 2022
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.Agrifood/context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Agrifood/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Agrifood/FeedRegistry/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:FeedRegistry:ca3f1295-500c-4aa3-b745-d143097d5c01
+                    type: FeedRegistry
+                    name:
+                      type: Property
+                      value: Biona tacos Campero Vacuno 40 kg
+                    date:
+                      type: Property
+                      value:
+                        '@type': Date-Time
+                        '@value': '2022-01-01T01:20:00Z'
+                    farm:
+                      type: Relationship
+                      object: urn:ngsi-ld:AgriFarm:72d9fb43-53f8-4ec8-a33c-fa931360259a
+                    amount:
+                      type: Property
+                      value: 1230
+                    supplier:
+                      type: Property
+                      value: GEPISA
+                    deliveryNote:
+                      type: Property
+                      value: Primera entrega 2022
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.Agrifood/context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Agrifood/master/context.jsonld
+components:
+  schemas:
+    FeedRegistry:
+      $ref: https://smart-data-models.github.io/dataModel.Agrifood/FeedRegistry/model.yaml#/FeedRegistry

@@ -1,52 +1,176 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    AgriParcelOperation: 
-      $ref: "https://smart-data-models.github.io/dataModel.Agrifood/AgriParcelOperation/model.yaml#/AgriParcelOperation"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Agrifood/AgriParcelOperation/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised description of a generic operations performed on a parcel of land. This entity is primarily associated with the agricultural vertical and related IoT applications.
   title: AgriParcelOperation
-  version: "0.0.3"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - AgriParcelOperation
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Agrifood/AgriParcelOperation/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Agrifood/AgriParcelOperation/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised description of a generic operations performed on a parcel of land. This entity is primarily associated with the agricultural vertical and related IoT applications.
+  version: 0.0.3
+externalDocs:
+  description: AgriParcelOperation data model
+  url: https://github.com/smart-data-models/dataModel.Agrifood/tree/master/AgriParcelOperation
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getAgriParcelOperationEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - AgriParcelOperation
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/AgriParcelOperation'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Agrifood/AgriParcelOperation/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:AgriParcelOperation:e1e9d3a3-074f-46f1-9375-52000d05a62b
+                    type: AgriParcelOperation
+                    dateCreated: '2017-01-01T01:20:00Z'
+                    description: Monthly fertiliser application
+                    endedAt: '2016-08-22T10:18:16Z'
+                    hasAgriParcel: urn:ngsi-ld:AgriParcel:318366a9-7643-4d8e-9a11-c76a8c29d8eb
+                    hasAgriProductType: urn:ngsi-ld:AgriProductType:a8f616b8-13fb-473a-8e61-b7a80c6c93ec
+                    hasOperator: urn:ngsi-ld:Person:fce9dcbc-4479-11e8-9de1-cb228de7a15c
+                    irrigationRecord: https://example.com/agriparcelrecords/irrigationrecord1
+                    dateModified: '2017-05-04T12:30:00Z'
+                    operationType: fertiliser
+                    plannedEndAt: '2016-08-22T10:18:16Z'
+                    plannedStartAt: '2016-08-22T10:18:16Z'
+                    quantity: 40
+                    relatedSource:
+                    - application: urn:ngsi-ld:AgriApp:72d9fb43-53f8-4ec8-a33c-fa931360259a
+                      applicationEntityId: app:parcelop1
+                    reportedAt: '2016-08-22T10:18:16Z'
+                    result: ok
+                    seeAlso:
+                    - https://example.org/concept/agriparcelop
+                    - https://datamodel.org/example/agriparcelop
+                    startedAt: '2016-08-22T10:18:16Z'
+                    status: finished
+                    waterSource: rainwater capture
+                    workOrder: https://example.com/agriparcelrecords/workorder1
+                    workRecord: https://example.com/agriparcelrecords/workrecord1
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Agrifood/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Agrifood/AgriParcelOperation/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:AgriParcelOperation:e1e9d3a3-074f-46f1-9375-52000d05a62b
+                    type: AgriParcelOperation
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2017-01-01T01:20:00Z'
+                    description:
+                      type: Property
+                      value: Monthly fertiliser application
+                    endedAt:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2016-08-22T10:18:16Z'
+                    hasAgriParcel:
+                      type: Relationship
+                      object: urn:ngsi-ld:AgriParcel:318366a9-7643-4d8e-9a11-c76a8c29d8eb
+                    hasAgriProductType:
+                      type: Relationship
+                      object: urn:ngsi-ld:AgriProductType:a8f616b8-13fb-473a-8e61-b7a80c6c93ec
+                    hasOperator:
+                      type: Relationship
+                      object: urn:ngsi-ld:Person:fce9dcbc-4479-11e8-9de1-cb228de7a15c
+                    irrigationRecord:
+                      type: Property
+                      value: https://example.com/agriparcelrecords/irrigationrecord1
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2017-05-04T12:30:00Z'
+                    operationType:
+                      type: Property
+                      value: fertiliser
+                    plannedEndAt:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2016-08-22T10:18:16Z'
+                    plannedStartAt:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2016-08-22T10:18:16Z'
+                    quantity:
+                      type: Property
+                      value: 40
+                      unitCode: KGM
+                    relatedSource:
+                      type: Property
+                      value:
+                      - application: urn:ngsi-ld:AgriApp:72d9fb43-53f8-4ec8-a33c-fa931360259a
+                        applicationEntityId: app:parcelop1
+                    reportedAt:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2016-08-22T10:18:16Z'
+                    result:
+                      type: Property
+                      value: ok
+                    seeAlso:
+                      type: Property
+                      value:
+                      - https://example.org/concept/agriparcelop
+                      - https://datamodel.org/example/agriparcelop
+                    startedAt:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2016-08-22T10:18:16Z'
+                    status:
+                      type: Property
+                      value: finished
+                    waterSource:
+                      type: Property
+                      value: rainwater capture
+                    workOrder:
+                      type: Property
+                      value: https://example.com/agriparcelrecords/workorder1
+                    workRecord:
+                      type: Property
+                      value: https://example.com/agriparcelrecords/workrecord1
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Agrifood/master/context.jsonld
+components:
+  schemas:
+    AgriParcelOperation:
+      $ref: https://smart-data-models.github.io/dataModel.Agrifood/AgriParcelOperation/model.yaml#/AgriParcelOperation

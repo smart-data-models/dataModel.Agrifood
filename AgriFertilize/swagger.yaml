@@ -1,52 +1,565 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    AgriFertilize: 
-      $ref: "https://smart-data-models.github.io/dataModel.Agrifood/AgriFertilize/model.yaml#/AgriFertilize"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Agrifood/AgriFertilize/swagger.yaml
 info:
-  description:  |
-    Schema for AgriFertilize entity. To fertilize land means to improve its quality in order to make plants grow well on it, by spreading solid animal waste or a chemical mixture on it
   title: AgriFertilize
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - AgriFertilize
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Agrifood/AgriFertilize/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Agrifood/AgriFertilize/examples/example-normalized.jsonld"
+  description: Schema for AgriFertilize entity. To fertilize land means to improve its quality in order to make plants grow well on it, by spreading solid animal waste or a chemical mixture on it
+  version: 0.0.1
+externalDocs:
+  description: AgriFertilize data model
+  url: https://github.com/smart-data-models/dataModel.Agrifood/tree/master/AgriFertilize
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getAgriFertilizeEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - AgriFertilize
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/AgriFertilize'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Agrifood/AgriFertilize/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:dataModel:id:1-1
+                    type: AgriFertilize
+                    dateCreated: '2023-06-01T12:00:00Z'
+                    dateModified: '2024-06-01T12:00:00Z'
+                    dose: 50.5
+                    enddate: '2024-06-30T12:00:00Z'
+                    inidate: '2024-06-01T12:00:00Z'
+                    measure:
+                      detail: Measurement details
+                      id: measure123
+                      name: MeasureName
+                      prior: '5'
+                      type: TypeA
+                      code: 101
+                      symbol: M
+                    name: Fertilizer Campaign 2024
+                    subtype:
+                      aacm:
+                      - type: CM
+                        id: 58492
+                        subtype:
+                          type: TCM
+                          id: 33
+                          subtype:
+                            type: SCM
+                            id: 5
+                            name: Ácido
+                          code: -1
+                          name: Ácido húmico
+                          symbol: '% Hum'
+                        value: 1
+                      check: 75
+                      code: ST123
+                      comp:
+                        id: 789
+                        name: Fertilizer Company Ltd.
+                        nif: B12345678
+                        type: Producer
+                      hecm:
+                      - type: CM
+                        id: 44582
+                        subtype:
+                          type: TCM
+                          id: 16
+                          subtype:
+                            type: SCM
+                            id: 4
+                            name: Metal pesado
+                          code: 2
+                          name: Cobre
+                          symbol: '% Cu'
+                        value: 0.0001
+                      id: 456
+                      macm:
+                      - type: CM
+                        id: 47901
+                        subtype:
+                          type: TCM
+                          id: 2
+                          subtype:
+                            type: SCM
+                            id: 2
+                            name: Otro macronutriente
+                          code: 2
+                          name: Nitrógeno orgánico
+                          symbol: '% N orgánico'
+                        value: 4.5
+                      manure: ''
+                      matdet: ''
+                      material:
+                        id: 654
+                        name: Organic Material
+                        type: TypeB
+                      metadata:
+                      - date: '2024-05-01T12:00:00Z'
+                        type: MetaType
+                        user:
+                          email: user@example.com
+                          id: user123
+                          loginname: userlogin
+                          name: John Doe
+                          nif: 12345678A
+                          surname: Doe
+                          type: Admin
+                      micm:
+                      - type: CM
+                        id: 44581
+                        subtype:
+                          type: TCM
+                          id: 22
+                          subtype:
+                            type: SCM
+                            id: 3
+                            name: Micronutriente
+                          code: 1
+                          name: Boro
+                          symbol: '% Bo'
+                        value: 1.1
+                      mmcm:
+                      - id: 987
+                        value: 111
+                        subtype:
+                          code: 202
+                          id: 808
+                          name: Subtype Name
+                          subtype:
+                            id: 909
+                            name: Nested Subtype Name
+                            type: NestedType
+                          symbol: S
+                          type: SubtypeA
+                      name: Subtype A
+                      notes: Subtype notes
+                      subcode: SUB123
+                      symbol: S
+                    target: Field A
+                    typsoil: Clay
+                    bill: INV123456
+                    detail: User notes on administered fertilizer.
+                    idcp:
+                    - CropSigpac123
+                    - CropSigpac456
+                    machine:
+                    - type: MachineInfoFertilize
+                      id: '1'
+                      product: Agua
+                      detail: ''
+                      idmachine: '8'
+                    maf:
+                      id: maf123
+                      name: MAF Name
+                      type: MAFType
+                    msoup:
+                      detail: MSOUP Details
+                      id: msoup123
+                      name: MSOUP Name
+                      prior: '2'
+                      type: TypeMSOUP
+                      code: 404
+                      symbol: S
+                    mud: 1
+                    plan: ''
+                    r10: R1023456
+                    soup: 100
+                    taf:
+                      id: taf123
+                      name: TAF Name
+                      type: TAFType
+                    tmi:
+                      id: tmi123
+                      name: TMI Name
+                      type: TMIType
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Agrifood/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Agrifood/AgriFertilize/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:AgriFertilize:1
+                    type: AgriFertilize
+                    dateCreated:
+                      type: Property
+                      value: '2024-05-30T09:14:44.000Z'
+                    dateModified:
+                      type: Property
+                      value: '2024-05-30T09:14:44.000Z'
+                    name:
+                      type: Property
+                      value: ''
+                    subtype:
+                      type: Property
+                      value:
+                        type: TypeFertilize
+                        id:
+                          type: Property
+                          value: 1339
+                        code:
+                          type: Property
+                          value: F0002478/2025
+                        name:
+                          type: Property
+                          value: Abono Organico Npk (Ca) 1,5-1-2 (2) Mezcla De Origen Animal Y Vegetal Sirlepur
+                        mmcm:
+                          type: Property
+                          value:
+                          - type: CM
+                            id:
+                              type: Property
+                              value: 10000
+                            subtype:
+                              type: Property
+                              value:
+                                type: TCM
+                                id:
+                                  type: Property
+                                  value: 1
+                                subtype:
+                                  type: Property
+                                  value:
+                                    type: SCM
+                                    id:
+                                      type: Property
+                                      value: 1
+                                    name:
+                                      type: Property
+                                      value: Macronutriente principal
+                                code:
+                                  type: Property
+                                  value: 1
+                                name:
+                                  type: Property
+                                  value: Nitrógeno total
+                                symbol:
+                                  type: Property
+                                  value: '% N total'
+                            value:
+                              type: Property
+                              value: 1.5
+                          - type: CM
+                            id:
+                              type: Property
+                              value: 10001
+                            subtype:
+                              type: Property
+                              value:
+                                type: TCM
+                                id:
+                                  type: Property
+                                  value: 6
+                                subtype:
+                                  type: Property
+                                  value:
+                                    type: SCM
+                                    id:
+                                      type: Property
+                                      value: 1
+                                    name:
+                                      type: Property
+                                      value: Macronutriente principal
+                                code:
+                                  type: Property
+                                  value: 6
+                                name:
+                                  type: Property
+                                  value: Óxido de fósforo total
+                                symbol:
+                                  type: Property
+                                  value: '% P2O5 total'
+                            value:
+                              type: Property
+                              value: 1
+                          - type: CM
+                            id:
+                              type: Property
+                              value: 10002
+                            subtype:
+                              type: Property
+                              value:
+                                type: TCM
+                                id:
+                                  type: Property
+                                  value: 9
+                                subtype:
+                                  type: Property
+                                  value:
+                                    type: SCM
+                                    id:
+                                      type: Property
+                                      value: 1
+                                    name:
+                                      type: Property
+                                      value: Macronutriente principal
+                                code:
+                                  type: Property
+                                  value: 9
+                                name:
+                                  type: Property
+                                  value: Óxido de potasio
+                                symbol:
+                                  type: Property
+                                  value: '% K2O total'
+                            value:
+                              type: Property
+                              value: 2
+                        macm:
+                          type: Property
+                          value: []
+                        hecm:
+                          type: Property
+                          value: []
+                        micm:
+                          type: Property
+                          value: []
+                        accm:
+                          type: Property
+                          value: []
+                        aacm:
+                          type: Property
+                          value: []
+                        otcm:
+                          type: Property
+                          value: []
+                        comp:
+                          type: Property
+                          value:
+                            type: Company
+                            id:
+                              type: Property
+                              value: 269
+                            name:
+                              type: Property
+                              value: Organicos Pedrin, S.l
+                            nif:
+                              type: Property
+                              value: ''
+                        manure:
+                          type: Property
+                          value: ''
+                        material:
+                          type: Property
+                          value:
+                            type: TMF
+                            id:
+                              type: Property
+                              value: 15
+                            name:
+                              type: Property
+                              value: 'Productos fertilizantes: abonos orgánicos'
+                        matdet:
+                          type: Property
+                          value: ''
+                        provider:
+                          type: Property
+                          value: ''
+                        nif:
+                          type: Property
+                          value: ''
+                        check:
+                          type: Property
+                          value: 0
+                        metadata:
+                          type: Property
+                          value:
+                          - type: Create
+                            user:
+                              type: Property
+                              value:
+                                type: UserMetadata
+                                id:
+                                  type: Property
+                                  value: '1'
+                                loginname:
+                                  type: Property
+                                  value: sistema
+                                email:
+                                  type: Property
+                                  value: ''
+                                name:
+                                  type: Property
+                                  value: Sistema
+                                surname:
+                                  type: Property
+                                  value: ''
+                                nif:
+                                  type: Property
+                                  value: ''
+                            date:
+                              type: Property
+                              value: '2024-02-09T15:48:46.000Z'
+                        reviewed:
+                          type: Property
+                          value: 1
+                    inidate:
+                      type: Property
+                      value: '2024-05-30T09:14:44.000Z'
+                    enddate:
+                      type: Property
+                      value: ''
+                    dose:
+                      type: Property
+                      value: 10
+                    measure:
+                      type: Property
+                      value:
+                        type: Measure
+                        id:
+                          type: Property
+                          value: '501'
+                        subtype:
+                          type: Property
+                          value:
+                            type: TypeMeasure
+                            id:
+                              type: Property
+                              value: 6
+                            name:
+                              type: Property
+                              value: Fertilizante
+                        code:
+                          type: Property
+                          value: 17
+                        name:
+                          type: Property
+                          value: Kilogramo por hectárea
+                        symbol:
+                          type: Property
+                          value: kg/ha
+                        prior:
+                          type: Property
+                          value: '1'
+                        detail:
+                          type: Property
+                          value: ''
+                    soup:
+                      type: Property
+                      value: 1000
+                    msoup:
+                      type: Property
+                      value:
+                        type: Measure
+                        id:
+                          type: Property
+                          value: '514'
+                        subtype:
+                          type: Property
+                          value:
+                            type: TypeMeasure
+                            id:
+                              type: Property
+                              value: 6
+                            name:
+                              type: Property
+                              value: Fertilizante
+                        code:
+                          type: Property
+                          value: 4
+                        name:
+                          type: Property
+                          value: Litro
+                        symbol:
+                          type: Property
+                          value: l
+                        prior:
+                          type: Property
+                          value: '3'
+                        detail:
+                          type: Property
+                          value: ''
+                    r10:
+                      type: Property
+                      value: ''
+                    mud:
+                      type: Property
+                      value: 0
+                    bill:
+                      type: Property
+                      value: ''
+                    plan:
+                      type: Property
+                      value: ''
+                    taf:
+                      type: Property
+                      value:
+                        type: TAF
+                        id:
+                          type: Property
+                          value: '1'
+                        name:
+                          type: Property
+                          value: Abonado de fondo
+                    maf:
+                      type: Property
+                      value:
+                        type: MAF
+                        id:
+                          type: Property
+                          value: '1'
+                        name:
+                          type: Property
+                          value: Esparcido general
+                    tmi:
+                      type: Property
+                      value:
+                        type: TMI
+                        id:
+                          type: Property
+                          value: '1'
+                        name:
+                          type: Property
+                          value: Sin especificar
+                        acronym:
+                          type: Property
+                          value: ''
+                    machine:
+                      type: Property
+                      value: []
+                    detail:
+                      type: Property
+                      value: ''
+                    idcp:
+                      type: Property
+                      value:
+                      - type: Property
+                        value: '13'
+                      - type: Property
+                        value: '14'
+                      - type: Property
+                        value: '15'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Agrifood/master/context.jsonld
+components:
+  schemas:
+    AgriFertilize:
+      $ref: https://smart-data-models.github.io/dataModel.Agrifood/AgriFertilize/model.yaml#/AgriFertilize

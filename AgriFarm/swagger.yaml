@@ -1,52 +1,173 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    AgriFarm: 
-      $ref: "https://smart-data-models.github.io/dataModel.Agrifood/AgriFarm/model.yaml#/AgriFarm"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Agrifood/AgriFarm/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised description of a generic farm made up of buildings and parcels. This entity is primarily associated with the agricultural vertical and related IoT applications.
   title: AgriFarm
-  version: "0.0.5"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - AgriFarm
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Agrifood/AgriFarm/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Agrifood/AgriFarm/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised description of a generic farm made up of buildings and parcels. This entity is primarily associated with the agricultural vertical and related IoT applications.
+  version: 0.0.5
+externalDocs:
+  description: AgriFarm data model
+  url: https://github.com/smart-data-models/dataModel.Agrifood/tree/master/AgriFarm
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getAgriFarmEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - AgriFarm
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/AgriFarm'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Agrifood/AgriFarm/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:AgriFarm:72d9fb43-53f8-4ec8-a33c-fa931360259a
+                    type: AgriFarm
+                    address:
+                      addressCountry: ES
+                      addressLocality: Valdepenas
+                      streetAddress: Camino de Membrilla 17
+                      type: PostalAddress
+                    contactPoint:
+                      email: wheatfarm@email.com
+                      telephone: 00349674532
+                      type: ContactPoint
+                    description: A farm producing wheat
+                    hasAgriParcel:
+                    - urn:ngsi-ld:AgriParcel:26ba4be0-4474-11e8-8ec1-ab9e0ea93835
+                    - urn:ngsi-ld:AgriParcel:2d5b8874-4474-11e8-8d6b-dbe14425b5e4
+                    hasBuilding:
+                    - urn:ngsi-ld:Building:a6ba44e0-4474-11e8-8ed1-ab9e0ea93827
+                    - urn:ngsi-ld:Building:d95b8874-4474-11e8-8d6b-dbe144258354
+                    landLocation:
+                      coordinates:
+                      - - - 100
+                          - 0
+                        - - 101
+                          - 0
+                        - - 101
+                          - 1
+                        - - 100
+                          - 1
+                        - - 100
+                          - 0
+                      type: Polygon
+                    location:
+                      coordinates:
+                      - 100
+                      - 0
+                      type: Point
+                    name: Wheat farm
+                    ownedBy: urn:ngsi-ld:Person:fce9dcbc-4479-11e8-9de1-cb228de7a15c
+                    relatedSource:
+                    - application: urn:ngsi-ld:AgriApp:72d9fb43-53f8-4ec8-a33c-fa931360259a
+                      applicationEntityId: app:farm1
+                    seeAlso:
+                    - https://example.org/concept/farm
+                    - https://datamodel.org/example/farm
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Agrifood/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Agrifood/AgriFarm/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:AgriFarm:72d9fb43-53f8-4ec8-a33c-fa931360259a
+                    type: AgriFarm
+                    address:
+                      type: Property
+                      value:
+                        type: PostalAddress
+                        addressLocality: Valdepeñas
+                        addressCountry: ES
+                        streetAddress: Camino de Membrilla 17
+                    contactPoint:
+                      type: Property
+                      value:
+                        type: ContactPoint
+                        email: wheatfarm@email.com
+                        telephone: 00349674532
+                    description:
+                      type: Property
+                      value: A farm producing wheat
+                    hasAgriParcel:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:AgriParcel:26ba4be0-4474-11e8-8ec1-ab9e0ea93835
+                      - urn:ngsi-ld:AgriParcel:2d5b8874-4474-11e8-8d6b-dbe14425b5e4
+                    hasBuilding:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Building:a6ba44e0-4474-11e8-8ed1-ab9e0ea93827
+                      - urn:ngsi-ld:Building:d95b8874-4474-11e8-8d6b-dbe144258354
+                    landLocation:
+                      type: GeoProperty
+                      value:
+                        type: Polygon
+                        coordinates:
+                        - - - 100
+                            - 0
+                          - - 101
+                            - 0
+                          - - 101
+                            - 1
+                          - - 100
+                            - 1
+                          - - 100
+                            - 0
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 100
+                        - 0
+                    name:
+                      type: Property
+                      value: Wheat farm
+                    ownedBy:
+                      type: Relationship
+                      object: urn:ngsi-ld:Person:fce9dcbc-4479-11e8-9de1-cb228de7a15c
+                    relatedSource:
+                      type: Property
+                      value:
+                      - application: urn:ngsi-ld:AgriApp:72d9fb43-53f8-4ec8-a33c-fa931360259a
+                        applicationEntityId: app:farm1
+                    seeAlso:
+                      type: Property
+                      value:
+                      - https://example.org/concept/farm
+                      - https://datamodel.org/example/farm
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Agrifood/master/context.jsonld
+components:
+  schemas:
+    AgriFarm:
+      $ref: https://smart-data-models.github.io/dataModel.Agrifood/AgriFarm/model.yaml#/AgriFarm

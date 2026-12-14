@@ -1,52 +1,93 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    AgriApp: 
-      $ref: "https://smart-data-models.github.io/dataModel.Agrifood/AgriApp/model.yaml#/AgriApp"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Agrifood/AgriApp/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised description of a generic app made for the Agrifood domain. This entity is primarily associated with the agricultural vertical and related IoT applications.
   title: AgriApp
-  version: "0.0.2"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - AgriApp
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Agrifood/AgriApp/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Agrifood/AgriApp/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised description of a generic app made for the Agrifood domain. This entity is primarily associated with the agricultural vertical and related IoT applications.
+  version: 0.0.2
+externalDocs:
+  description: AgriApp data model
+  url: https://github.com/smart-data-models/dataModel.Agrifood/tree/master/AgriApp
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getAgriAppEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - AgriApp
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/AgriApp'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Agrifood/AgriApp/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:AgriApp:72d9fb43-53f8-4ec8-a33c-fa931360259a
+                    type: AgriApp
+                    category:
+                    - TBD
+                    description: An app for wine tracking
+                    endpoint: https://app.endpoint/download
+                    hasProvider: urn:ngsi-ld:Organization:fce9dcbc-4479-11e8-9de1-cb228de7a15c
+                    name: Wine track
+                    version: '1.0'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Agrifood/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Agrifood/AgriApp/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:AgriApp:72d9fb43-53f8-4ec8-a33c-fa931360259a
+                    type: AgriApp
+                    category:
+                      type: Property
+                      value:
+                      - TBD
+                    description:
+                      type: Property
+                      value: An app for wine tracking
+                    endpoint:
+                      type: Property
+                      value: https://app.endpoint/download
+                    hasProvider:
+                      type: Relationship
+                      object: urn:ngsi-ld:Organization:fce9dcbc-4479-11e8-9de1-cb228de7a15c
+                    name:
+                      type: Property
+                      value: Wine track
+                    version:
+                      type: Property
+                      value: '1.0'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Agrifood/master/context.jsonld
+components:
+  schemas:
+    AgriApp:
+      $ref: https://smart-data-models.github.io/dataModel.Agrifood/AgriApp/model.yaml#/AgriApp
