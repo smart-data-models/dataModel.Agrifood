@@ -1,52 +1,181 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    AgriParcel: 
-      $ref: "https://smart-data-models.github.io/dataModel.Agrifood/AgriParcel/model.yaml#/AgriParcel"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Agrifood/AgriParcel/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised description of a generic parcel of land. This entity is primarily associated with the agricultural vertical and related IoT applications.
   title: AgriParcel
-  version: "1.0.2"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - AgriParcel
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Agrifood/AgriParcel/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Agrifood/AgriParcel/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised description of a generic parcel of land. This entity is primarily associated with the agricultural vertical and related IoT applications.
+  version: 1.0.2
+externalDocs:
+  description: AgriParcel data model
+  url: https://github.com/smart-data-models/dataModel.Agrifood/tree/master/AgriParcel
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getAgriParcelEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - AgriParcel
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/AgriParcel'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Agrifood/AgriParcel/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:AgriParcel:72d9fb43-53f8-4ec8-a33c-fa931360259a
+                    type: AgriParcel
+                    area: 200
+                    belongsTo: urn:ngsi-ld:AgriFarm:f67adcbc-4479-22bc-9de1-cb228de7a765
+                    category: arable
+                    cropStatus: seeded
+                    description: Spring wheat
+                    hasAgriCrop: urn:ngsi-ld:AgriCrop:36021150-4474-11e8-a721-af07c5fae7c8
+                    hasAgriParcelChildren:
+                    - urn:ngsi-ld:AgriParcel:26ba4be0-4474-11e8-8ec1-ab9e0ea93835
+                    - urn:ngsi-ld:AgriParcel:2d5b8874-4474-11e8-8d6b-dbe14425b5e4
+                    hasAgriParcelParent: urn:ngsi-ld:AgriParcel:1ea0f120-4474-11e8-9919-672036642081
+                    hasAgriSoil: urn:ngsi-ld:AgriSoil:429d1338-4474-11e8-b90a-d3e34ceb73df
+                    hasAirQualityObserved:
+                    - urn:ngsi-ld:AirQualityObserved:B3F76EA170D030BCD9E036DCC9BEA22B
+                    hasDevice:
+                    - urn:ngsi-ld:Device:4a40aeba-4474-11e8-86bf-03d82e958ce6
+                    - urn:ngsi-ld:Device:63217d24-4474-11e8-9da2-c3dd3c36891b
+                    - urn:ngsi-ld:Device:68e091dc-4474-11e8-a398-df010c53b416
+                    - urn:ngsi-ld:6f44b54e-4474-11e8-8577-d7ff6a8ef551
+                    lastPlantedAt: '2016-08-22T10:18:16Z'
+                    location:
+                      coordinates:
+                      - - - 100
+                          - 0
+                        - - 101
+                          - 0
+                        - - 101
+                          - 1
+                        - - 100
+                          - 1
+                        - - 100
+                          - 0
+                      type: Polygon
+                    ownedBy: urn:ngsi-ld:Person:fce9dcbc-4479-11e8-9de1-cb228de7a15c
+                    relatedSource:
+                    - application: urn:ngsi-ld:AgriApp:72d9fb43-53f8-4ec8-a33c-fa931360259a
+                      applicationEntityId: app:parcel1
+                    seeAlso:
+                    - https://example.org/concept/agriparcel
+                    - https://datamodel.org/example/agriparcel
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Agrifood/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Agrifood/AgriParcel/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:AgriParcel:72d9fb43-53f8-4ec8-a33c-fa931360259a
+                    type: AgriParcel
+                    area:
+                      type: Property
+                      value: 200
+                    belongsTo:
+                      type: Relationship
+                      object: urn:ngsi-ld:AgriFarm:f67adcbc-4479-22bc-9de1-cb228de7a765
+                    category:
+                      type: Property
+                      value: arable
+                    createdAt: '2017-01-01T01:20:00Z'
+                    cropStatus:
+                      type: Property
+                      value: seeded
+                    description:
+                      type: Property
+                      value: Spring wheat
+                    hasAgriCrop:
+                      type: Relationship
+                      object: urn:ngsi-ld:AgriCrop:36021150-4474-11e8-a721-af07c5fae7c8
+                    hasAgriParcelChildren:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:AgriParcel:26ba4be0-4474-11e8-8ec1-ab9e0ea93835
+                      - urn:ngsi-ld:AgriParcel:2d5b8874-4474-11e8-8d6b-dbe14425b5e4
+                    hasAgriParcelParent:
+                      type: Relationship
+                      object: urn:ngsi-ld:AgriParcel:1ea0f120-4474-11e8-9919-672036642081
+                    hasAgriSoil:
+                      type: Relationship
+                      object: urn:ngsi-ld:AgriSoil:429d1338-4474-11e8-b90a-d3e34ceb73df
+                    hasAirQualityObserved:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:AirQualityObserved:B3F76EA170D030BCD9E036DCC9BEA22B
+                    hasDevice:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Device:4a40aeba-4474-11e8-86bf-03d82e958ce6
+                      - urn:ngsi-ld:Device:63217d24-4474-11e8-9da2-c3dd3c36891b
+                      - urn:ngsi-ld:Device:68e091dc-4474-11e8-a398-df010c53b416
+                      - urn:ngsi-ld:6f44b54e-4474-11e8-8577-d7ff6a8ef551
+                    lastPlantedAt:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2016-08-22T10:18:16Z'
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Polygon
+                        coordinates:
+                        - - - 100
+                            - 0
+                          - - 101
+                            - 0
+                          - - 101
+                            - 1
+                          - - 100
+                            - 1
+                          - - 100
+                            - 0
+                    modifiedAt: '2017-05-04T12:30:00Z'
+                    ownedBy:
+                      type: Relationship
+                      object: urn:ngsi-ld:Person:fce9dcbc-4479-11e8-9de1-cb228de7a15c
+                    relatedSource:
+                      type: Property
+                      value:
+                      - application: urn:ngsi-ld:AgriApp:72d9fb43-53f8-4ec8-a33c-fa931360259a
+                        applicationEntityId: app:parcel1
+                    seeAlso:
+                      type: Property
+                      value:
+                      - https://example.org/concept/agriparcel
+                      - https://datamodel.org/example/agriparcel
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Agrifood/master/context.jsonld
+components:
+  schemas:
+    AgriParcel:
+      $ref: https://smart-data-models.github.io/dataModel.Agrifood/AgriParcel/model.yaml#/AgriParcel

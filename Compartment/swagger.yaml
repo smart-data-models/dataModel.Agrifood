@@ -1,52 +1,169 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Compartment: 
-      $ref: "https://smart-data-models.github.io/dataModel.Agrifood/Compartment/model.yaml#/Compartment"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Agrifood/Compartment/swagger.yaml
 info:
-  description:  |
-    Artificial area in a building or department that is measured by certain sensors. A compartment is not necessarily a physical separator. It can be a department or a grouping of several pens within a department that are being measured by the same sensor.
   title: Compartment
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Compartment
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Agrifood/Compartment/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Agrifood/Compartment/examples/example-normalized.jsonld"
+  description: Artificial area in a building or department that is measured by certain sensors. A compartment is not necessarily a physical separator. It can be a department or a grouping of several pens within a department that are being measured by the same sensor.
+  version: 0.0.1
+externalDocs:
+  description: Compartment data model
+  url: https://github.com/smart-data-models/dataModel.Agrifood/tree/master/Compartment
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getCompartmentEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Compartment
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Compartment'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Agrifood/Compartment/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:a88c6069-86c4-4c09-8621-fc5c58f216e0:001
+                    type: Compartment
+                    additionalInfo:
+                    - name: Farm2FeedTray
+                      value: '4'
+                    - name: Farm2ValveId
+                      value: ''
+                    - name: Farm2DepartmentId
+                      value: '11'
+                    arrivalTimestamp: '2020-04-14T22:00:00.000Z'
+                    avgGrowth: 1.0
+                    avgWeight: 45.5
+                    buildingId: urn:ngsi-ld:f6ce5251-e959-4269-9040-8056c6a093d9:001
+                    co2: 20
+                    companyId: urn:ngsi-ld:1401c9e0-c441-4bd1-b8d3-fb1194479aa7:002
+                    empty: false
+                    farmId: urn:ngsi-ld:7438345c-fdff-45c9-a02f-1d764cbc03a7:005
+                    feedConsumption: 8.3
+                    humidity: 0.7
+                    lastUpdate: 1589841011000
+                    luminosity: 3
+                    name: ''
+                    numAnimals: 22
+                    outputFeed: 8.2
+                    parentCompartmentId: urn:ngsi-ld:f0ddd929-5a18-479b-9ad6-5947cc2cd05b:001
+                    sex: ''
+                    startWeight: 26
+                    temperature: 25
+                    waterConsumption: 23
+                    weightStDev: 2.3
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/data-models/master/context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Agrifood/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Agrifood/Compartment/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:a88c6069-86c4-4c09-8621-fc5c58f216e0:001
+                    type: Compartment
+                    additionalInfo:
+                      type: Property
+                      value:
+                      - name: Farm2FeedTray
+                        value: '4'
+                      - name: Farm2ValveId
+                        value: ''
+                      - name: Farm2DepartmentId
+                        value: '11'
+                    arrivalTimestamp:
+                      type: Property
+                      value: '2020-04-14T22:00:00.000Z'
+                    avgGrowth:
+                      type: Property
+                      value: true
+                    avgWeight:
+                      type: Property
+                      value: 45.5
+                    buildingId:
+                      type: Property
+                      value: f6ce5251-e959-4269-9040-8056c6a093d9
+                    co2:
+                      type: Property
+                      value: 20
+                    companyId:
+                      type: Property
+                      value: urn:ngsi-ld:1401c9e0-c441-4bd1-b8d3-fb1194479aa7:007
+                    empty:
+                      type: Property
+                      value: false
+                    farmId:
+                      type: Property
+                      value: urn:ngsi-ld:7438345c-fdff-45c9-a02f-1d764cbc03a7:001
+                    feedConsumption:
+                      type: Property
+                      value: 8.3
+                    humidity:
+                      type: Property
+                      value: 0.7
+                    lastUpdate:
+                      type: Property
+                      value: 1589841011000
+                    luminosity:
+                      type: Property
+                      value: 3
+                    name:
+                      type: Property
+                      value: ''
+                    numAnimals:
+                      type: Property
+                      value: 22
+                    outputFeed:
+                      type: Property
+                      value: 8.2
+                    parentCompartmentId:
+                      type: Relationship
+                      object: urn:ngsi-ld:f0ddd929-5a18-479b-9ad6-5947cc2cd05b:001
+                    sex:
+                      type: Property
+                      value: ''
+                    startWeight:
+                      type: Property
+                      value: 26
+                    temperature:
+                      type: Property
+                      value: 25
+                    waterConsumption:
+                      type: Property
+                      value: 23
+                    weightStDev:
+                      type: Property
+                      value: 2.3
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/data-models/master/context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Agrifood/master/context.jsonld
+components:
+  schemas:
+    Compartment:
+      $ref: https://smart-data-models.github.io/dataModel.Agrifood/Compartment/model.yaml#/Compartment

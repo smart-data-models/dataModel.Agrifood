@@ -7,7 +7,7 @@ Version: 0.0.1
 Object modelling a meat product for a livestock farm.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.Agrifood/MeatProduct/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.Agrifood/MeatProduct/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.Agrifood/blob/master/MeatProduct/doc/spec.md)
 

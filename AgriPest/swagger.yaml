@@ -1,52 +1,122 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    AgriPest: 
-      $ref: "https://smart-data-models.github.io/dataModel.Agrifood/AgriPest/model.yaml#/AgriPest"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Agrifood/AgriPest/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised description of an agricultural pest. 
   title: AgriPest
-  version: "0.0.2"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - AgriPest
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Agrifood/AgriPest/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Agrifood/AgriPest/examples/example-normalized.jsonld"
+  description: 'This entity contains a harmonised description of an agricultural pest. '
+  version: 0.0.2
+externalDocs:
+  description: AgriPest data model
+  url: https://github.com/smart-data-models/dataModel.Agrifood/tree/master/AgriPest
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getAgriPestEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - AgriPest
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/AgriPest'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Agrifood/AgriPest/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:AgriPest:fb3f1295-500c-4aa3-b995-c909097d5c01
+                    type: AgriPest
+                    agroVocConcept: http://aims.fao.org/aos/agrovoc/c_31924
+                    alternateName: Chorthippus parallelus
+                    dateCreated: '2017-01-01T01:20:00Z'
+                    description: Common European grasshopper
+                    hasAgriProductType:
+                    - urn:ngsi-ld:AgriProductType:06afffde-4488-11e8-861a-cfcf50aaa9cc
+                    - urn:ngsi-ld:AgriProductType:0c094486-4488-11e8-a15f-afa816790c64
+                    - urn:ngsi-ld:AgriProductType:14bf9f26-4488-11e8-9e3d-bfb78de66dd3
+                    dateModified: '2017-05-04T12:30:00Z'
+                    name: Grasshopper
+                    relatedSource:
+                    - application: urn:ngsi-ld:AgriApp:72d9fb43-53f8-4ec8-a33c-fa931360259a
+                      applicationEntityId: app:farm1
+                    seeAlso:
+                    - https://example.org/concept/pest
+                    - https://datamodel.org/example/pest
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Agrifood/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Agrifood/AgriPest/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:AgriPest:fb3f1295-500c-4aa3-b995-c909097d5c01
+                    type: AgriPest
+                    agroVocConcept:
+                      type: Property
+                      value: http://aims.fao.org/aos/agrovoc/c_31924
+                    alternateName:
+                      type: Property
+                      value: Chorthippus parallelus
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2017-01-01T01:20:00Z'
+                    description:
+                      type: Property
+                      value: Common European grasshopper
+                    hasAgriProductType:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:AgriProductType:06afffde-4488-11e8-861a-cfcf50aaa9cc
+                      - urn:ngsi-ld:AgriProductType:0c094486-4488-11e8-a15f-afa816790c64
+                      - urn:ngsi-ld:AgriProductType:14bf9f26-4488-11e8-9e3d-bfb78de66dd3
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2017-05-04T12:30:00Z'
+                    name:
+                      type: Property
+                      value: Grasshopper
+                    relatedSource:
+                      type: Property
+                      value:
+                      - application: urn:ngsi-ld:AgriApp:72d9fb43-53f8-4ec8-a33c-fa931360259a
+                        applicationEntityId: app:farm1
+                    seeAlso:
+                      type: Property
+                      value:
+                      - https://example.org/concept/pest
+                      - https://datamodel.org/example/pest
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Agrifood/master/context.jsonld
+components:
+  schemas:
+    AgriPest:
+      $ref: https://smart-data-models.github.io/dataModel.Agrifood/AgriPest/model.yaml#/AgriPest

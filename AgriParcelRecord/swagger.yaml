@@ -1,52 +1,217 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    AgriParcelRecord: 
-      $ref: "https://smart-data-models.github.io/dataModel.Agrifood/AgriParcelRecord/model.yaml#/AgriParcelRecord"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Agrifood/AgriParcelRecord/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised description of the conditions recorded on a parcel of land. This entity is primarily associated with the agricultural vertical and related IoT applications.
   title: AgriParcelRecord
-  version: "0.1.1"
-openapi: "3.0.0"
-
+  description: This entity contains a harmonised description of the conditions recorded on a parcel of land. This entity is primarily associated with the agricultural vertical and related IoT applications.
+  version: 0.1.1
+externalDocs:
+  description: AgriParcelRecord data model
+  url: https://github.com/smart-data-models/dataModel.Agrifood/tree/master/AgriParcelRecord
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
 paths:
   /ngsi-ld/v1/entities:
     get:
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
+      operationId: getAgriParcelRecordEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
       parameters:
-        -
-          in: query
-          name: type
-          required: true
-          schema:
-            enum:
-              - AgriParcelRecord
-            type: string
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - AgriParcelRecord
       responses:
-        ? "200"
-        :
+        '200':
+          description: OK
           content:
             application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/AgriParcelRecord'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
               examples:
                 keyvalues:
-                  summary: "Key-Values Pairs"
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Agrifood/AgriParcelRecord/examples/example.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.Agrifood/AgriParcelRecord/examples/example.json"
+                  - id: urn:ngsi-ld:AgriParcelRecord:8f5445e6-f49b-496e-833b-e65fc97fcab7
+                    type: AgriParcelRecord
+                    atmosphericPressure: 1013.25
+                    description: Monthly fertiliser application
+                    hasAgriParcel: urn:ngsi-ld:AgriParcel:d3676010-d815-468c-9e01-25739c5a25ed
+                    hasDevice:
+                    - urn:ngsi-ld:Device:4a40aeba-4474-11e8-86bf-03d82e958ce6
+                    - urn:ngsi-ld:Device:63217d24-4474-11e8-9da2-c3dd3c36891b
+                    - urn:ngsi-ld:Device:68e091dc-4474-11e8-a398-df010c53b416
+                    - urn:ngsi-ld:6f44b54e-4474-11e8-8577-d7ff6a8ef551
+                    leafRelativeHumidity: 0.25
+                    leafTemperature: 25.1
+                    leafWetness: 1.0
+                    location:
+                      coordinates:
+                      - - - 100
+                          - 0
+                        - - 101
+                          - 0
+                        - - 101
+                          - 1
+                        - - 100
+                          - 1
+                        - - 100
+                          - 0
+                      type: Polygon
+                    relatedSource:
+                    - application: urn:ngsi-ld:AgriApp:72d9fb43-53f8-4ec8-a33c-fa931360259a
+                      applicationEntityId: app:parcelrec1
+                    relativeHumidity: 0.15
+                    seeAlso:
+                    - https://example.org/concept/agriparcelrec
+                    - https://datamodel.org/example/agriparcelrec
+                    soilMoistureEc: 17
+                    soilMoistureVwc: 0.08
+                    soilPh: 6.8
+                    soilSalinity: 1198.11
+                    soilTemperature: 27
+                    solarRadiation: 15
+                    stemDiameter: 184.2
+                    stemDiameterVariation: 0.18
+                    photosyntheticallyActiveRadiation: 1250
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Agrifood/master/context.jsonld
                 normalized:
-                  summary: "Normalized NGSI-LD"
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Agrifood/AgriParcelRecord/examples/example-normalized.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.Agrifood/AgriParcelRecord/examples/example-normalized.jsonld"
-          description: OK
-      tags:
-        - ngsi-ld
-tags:
-  -
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+                  - id: urn:ngsi-ld:AgriParcelRecord:8f5445e6-f49b-496e-833b-e65fc97fcab7
+                    type: AgriParcelRecord
+                    atmosphericPressure:
+                      type: Property
+                      value: 1013.25
+                      unitCode: A97
+                      observedAt: '2017-05-04T12:30:00Z'
+                    description:
+                      type: Property
+                      value: Monthly fertiliser application
+                    hasAgriParcel:
+                      type: Relationship
+                      object: urn:ngsi-ld:AgriParcel:d3676010-d815-468c-9e01-25739c5a25ed
+                    hasDevice:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Device:4a40aeba-4474-11e8-86bf-03d82e958ce6
+                      - urn:ngsi-ld:Device:63217d24-4474-11e8-9da2-c3dd3c36891b
+                      - urn:ngsi-ld:Device:68e091dc-4474-11e8-a398-df010c53b416
+                      - urn:ngsi-ld:6f44b54e-4474-11e8-8577-d7ff6a8ef551
+                    leafRelativeHumidity:
+                      type: Property
+                      value: 0.25
+                      unitCode: P1
+                      observedAt: '2017-05-04T12:30:00Z'
+                    leafTemperature:
+                      type: Property
+                      value: 25.1
+                      unitCode: CEL
+                      observedAt: '2017-05-04T12:30:00Z'
+                    leafWetness:
+                      type: Property
+                      value: 1.0
+                      unitCode: P1
+                      observedAt: '2017-05-04T12:30:00Z'
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Polygon
+                        coordinates:
+                        - - - 100
+                            - 0
+                          - - 101
+                            - 0
+                          - - 101
+                            - 1
+                          - - 100
+                            - 1
+                          - - 100
+                            - 0
+                    relatedSource:
+                      type: Property
+                      value:
+                      - application: urn:ngsi-ld:AgriApp:72d9fb43-53f8-4ec8-a33c-fa931360259a
+                        applicationEntityId: app:parcelrec1
+                    relativeHumidity:
+                      type: Property
+                      value: 0.15
+                      unitCode: C62
+                      observedAt: '2017-05-04T12:30:00Z'
+                    seeAlso:
+                      type: Property
+                      value:
+                      - https://example.org/concept/agriparcelrec
+                      - https://datamodel.org/example/agriparcelrec
+                    soilMoistureEc:
+                      type: Property
+                      value: 17
+                      unitCode: D10
+                      observedAt: '2017-05-04T12:30:00Z'
+                    soilMoistureVwc:
+                      type: Property
+                      value: 0.08
+                      unitCode: C62
+                      observedAt: '2017-05-04T12:30:00Z'
+                      depth:
+                        type: Property
+                        value: 20
+                        unitCode: CMT
+                    soilPh:
+                      type: Property
+                      value: 6.8
+                    soilSalinity:
+                      type: Property
+                      value: 1198.11
+                      unitCode: D10
+                      observedAt: '2017-05-04T12:30:00Z'
+                    soilTemperature:
+                      type: Property
+                      value: 27
+                      unitCode: CEL
+                      observedAt: '2017-05-04T12:30:00Z'
+                    solarRadiation:
+                      type: Property
+                      value: 15
+                      unitCode: N78
+                      observedAt: '2017-05-04T12:30:00Z'
+                    stemDiameter:
+                      type: Property
+                      value: 184.2
+                      unitCode: MMT
+                      observedAt: '2017-05-04T12:30:00Z'
+                    stemDiameterVariation:
+                      type: Property
+                      value: 0.18
+                      unitCode: MMT
+                      observedAt: '2017-05-04T12:30:00Z'
+                    photosyntheticallyActiveRadiation:
+                      type: Property
+                      value: 1250
+                      observedAt: '2017-05-04T12:30:00Z'
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Agrifood/master/context.jsonld
+components:
+  schemas:
+    AgriParcelRecord:
+      $ref: https://smart-data-models.github.io/dataModel.Agrifood/AgriParcelRecord/model.yaml#/AgriParcelRecord
