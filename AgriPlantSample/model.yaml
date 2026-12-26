@@ -428,8 +428,6 @@ AgriPlantSample:
       type: array
       x-ngsi:
         type: Property
-    required:
-      - hasAgriParcel
     sampleCode:
       description: Code that identifies the sample at the laboratory
       type: string
