@@ -13,6 +13,8 @@ The following entity types are available:
 
 - [AgriGreenhouse](https://github.com/smart-data-models/dataModel.Agrifood/blob/master/AgriGreenhouse/README.md). This entity contains a harmonised description of the conditions recorded within a generic greenhouse, a type of AgriParcel.
 
+- [AgriManagementZone](https://github.com/smart-data-models/dataModel.Agrifood/blob/master/AgriManagementZone/README.md). A zone inside an agricultural parcel, either drawn by hand (for example an experimental design) or derived by a method such as vegetation index clustering, terrain or topographic wetness. All the zones produced by one zoning run share a run identifier and together partition the parcel.
+
 - [AgriParcel](https://github.com/smart-data-models/dataModel.Agrifood/blob/master/AgriParcel/README.md). This entity contains a harmonised description of a generic parcel of land. This entity is primarily associated with the agricultural vertical and related IoT applications.
 
 - [AgriParcelOperation](https://github.com/smart-data-models/dataModel.Agrifood/blob/master/AgriParcelOperation/README.md). This entity contains a harmonised description of a generic operations performed on a parcel of land. This entity is primarily associated with the agricultural vertical and related IoT applications.
@@ -23,9 +25,15 @@ The following entity types are available:
 
 - [AgriPhytosanitary](https://github.com/smart-data-models/dataModel.Agrifood/blob/master/AgriPhytosanitary/README.md). Schema for AgriPhytosanitary entity. Phytosanitary means relating to the health of plants
 
+- [AgriPlant](https://github.com/smart-data-models/dataModel.Agrifood/blob/master/AgriPlant/README.md). An individual plant (tree, vine or shrub) identified and located in the field and kept over time, for example a marked olive tree that is sampled every year. The plantation as a whole is described by AgriCrop and AgriParcel; AgriPlant does not replace them.
+
+- [AgriPlantSample](https://github.com/smart-data-models/dataModel.Agrifood/blob/master/AgriPlantSample/README.md). A physical sample of plant tissue (for example leaves) taken from one plant, from a set of marked plants or as a composite over a zone or parcel, together with its laboratory results on a dry-matter basis.
+
 - [AgriProductType](https://github.com/smart-data-models/dataModel.Agrifood/blob/master/AgriProductType/README.md). This entity contains a harmonised description of a generic agricultural product type. This entity is primarily associated with the agricultural vertical and related IoT applications. The AgriProductType includes a hierarchical structure that allows product types to be grouped in a flexible way.
 
 - [AgriSoil](https://github.com/smart-data-models/dataModel.Agrifood/blob/master/AgriSoil/README.md). This entity contains a harmonised description of a generic soil. This entity is primarily associated with the agricultural vertical and related IoT applications.
+
+- [AgriSoilSample](https://github.com/smart-data-models/dataModel.Agrifood/blob/master/AgriSoilSample/README.md). A physical soil sample taken from one depth interval, either a single core at a point or a composite of several cores over a zone, together with its laboratory results. One entity per depth interval.
 
 - [Animal](https://github.com/smart-data-models/dataModel.Agrifood/blob/master/Animal/README.md). An observation of animal conditions at a certain place and time. This data model has been developed for the IoF2020 UC ShareBeef by UCO and SensoWave.
 
@@ -48,7 +56,7 @@ The following entity types are available:
 
 
 ### Contributors
-[Link](https://github.com/smart-data-models/dataModel.Agrifood/blob/master/CONTRIBUTORS.yaml) to the 14 current contributors of the data models of this Subject.
+[Link](https://github.com/smart-data-models/dataModel.Agrifood/blob/master/CONTRIBUTORS.yaml) to the 15 current contributors of the data models of this Subject.
 
 
 ### Contribution

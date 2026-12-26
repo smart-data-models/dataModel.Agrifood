@@ -98,3 +98,10 @@ contributors:
   project:
   comments:
   year: 2022
+- name: nkz-os
+  surname: 
+  mail: 
+  organization: nkz-os
+  project: nkz-os
+  comments: AgriManagementZone, AgriPlant, AgriPlantSample, AgriSoilSample data models
+  year: 2026

@@ -1,0 +1,306 @@
+AgriManagementZone:
+  description: A zone inside an agricultural parcel, either drawn by hand (for example an experimental design) or derived by a method such as vegetation index clustering, terrain or topographic wetness. All the zones produced by one zoning run share a run identifier and together partition the parcel.
+  properties:
+    address:
+      description: The mailing address
+      properties:
+        addressCountry:
+          description: The country. For example, Spain
+          type: string
+          x-ngsi:
+            model: https://schema.org/addressCountry
+            type: Property
+        addressLocality:
+          description: The locality in which the street address is, and which is in the region
+          type: string
+          x-ngsi:
+            model: https://schema.org/addressLocality
+            type: Property
+        addressRegion:
+          description: The region in which the locality is, and which is in the country
+          type: string
+          x-ngsi:
+            model: https://schema.org/addressRegion
+            type: Property
+        district:
+          description: A district is a type of administrative division that, in some countries, is managed by the local government
+          type: string
+          x-ngsi:
+            type: Property
+        postOfficeBoxNumber:
+          description: The post office box number for PO box addresses. For example, 03578
+          type: string
+          x-ngsi:
+            model: https://schema.org/postOfficeBoxNumber
+            type: Property
+        postalCode:
+          description: The postal code. For example, 24004
+          type: string
+          x-ngsi:
+            model: https://schema.org/https://schema.org/postalCode
+            type: Property
+        streetAddress:
+          description: The street address
+          type: string
+          x-ngsi:
+            model: https://schema.org/streetAddress
+            type: Property
+        streetNr:
+          description: Number identifying a specific property on a public street
+          type: string
+          x-ngsi:
+            type: Property
+      type: object
+      x-ngsi:
+        model: https://schema.org/address
+        type: Property
+    alternateName:
+      description: An alternative name for this item
+      type: string
+      x-ngsi:
+        type: Property
+    area:
+      description: Area of the zone in square meters
+      minimum: 0
+      type: number
+      x-ngsi:
+        model: https://schema.org/Number
+        type: Property
+        units: m2
+    areaServed:
+      description: The geographic area where a service or offered item is provided
+      type: string
+      x-ngsi:
+        model: https://schema.org/Text
+        type: Property
+    dataProvider:
+      description: A sequence of characters identifying the provider of the harmonised data entity
+      type: string
+      x-ngsi:
+        type: Property
+    dateCreated:
+      description: Entity creation timestamp. This will usually be allocated by the storage platform
+      format: date-time
+      type: string
+      x-ngsi:
+        type: Property
+    dateModified:
+      description: Timestamp of the last modification of the entity. This will usually be allocated by the storage platform
+      format: date-time
+      type: string
+      x-ngsi:
+        type: Property
+    dateZoned:
+      description: Date and time when the zoning run that produced the zone was carried out
+      format: date-time
+      type: string
+      x-ngsi:
+        model: https://schema.org/DateTime
+        type: Property
+    description:
+      description: A description of this item
+      type: string
+      x-ngsi:
+        type: Property
+    hasAgriParcel:
+      anyOf:
+        - description: Identifier format of any NGSI entity
+          maxLength: 256
+          minLength: 1
+          pattern: ^[\w\-\.\{\}\$\+\*\[\]`|~^@!,:\\]+$
+          type: string
+          x-ngsi:
+            type: Property
+        - description: Identifier format of any NGSI entity
+          format: uri
+          type: string
+          x-ngsi:
+            type: Property
+      description: Parcel that contains the zone
+      x-ngsi:
+        type: Relationship
+    id:
+      anyOf:
+        - description: Identifier format of any NGSI entity
+          maxLength: 256
+          minLength: 1
+          pattern: ^[\w\-\.\{\}\$\+\*\[\]`|~^@!,:\\]+$
+          type: string
+          x-ngsi:
+            type: Property
+        - description: Identifier format of any NGSI entity
+          format: uri
+          type: string
+          x-ngsi:
+            type: Property
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Relationship
+    location:
+      description: Geometry of the zone. Only Polygon or MultiPolygon are allowed
+      properties:
+        type:
+          description: GeoJSON geometry type of the location
+          enum:
+            - Polygon
+            - MultiPolygon
+          type: string
+          x-ngsi:
+            type: Property
+      required:
+        - type
+      type: object
+      x-ngsi:
+        type: GeoProperty
+    meanValue:
+      description: Mean value of the delineating variable inside the zone, in the units given in unit
+      type: number
+      x-ngsi:
+        model: https://schema.org/Number
+        type: Property
+    name:
+      description: The name of this item
+      type: string
+      x-ngsi:
+        type: Property
+    owner:
+      description: A List containing a JSON encoded sequence of characters referencing the unique Ids of the owner(s)
+      items:
+        anyOf:
+          - description: Identifier format of any NGSI entity
+            maxLength: 256
+            minLength: 1
+            pattern: ^[\w\-\.\{\}\$\+\*\[\]`|~^@!,:\\]+$
+            type: string
+            x-ngsi:
+              type: Property
+          - description: Identifier format of any NGSI entity
+            format: uri
+            type: string
+            x-ngsi:
+              type: Property
+        description: Unique identifier of the entity
+        x-ngsi:
+          type: Relationship
+      type: array
+      x-ngsi:
+        type: Property
+    relatedSource:
+      description: List of IDs the current entity may have in external applications
+      items:
+        properties:
+          application:
+            anyOf:
+              - description: Identifier format of any NGSI entity
+                maxLength: 256
+                minLength: 1
+                pattern: ^[\w\-\.\{\}\$\+\*\[\]`|~^@!,:\\]+$
+                type: string
+                x-ngsi:
+                  type: Property
+              - description: Identifier format of any NGSI entity
+                format: uri
+                type: string
+                x-ngsi:
+                  type: Property
+            description: Identifier of the entity describing the external application
+            x-ngsi:
+              type: Relationship
+          applicationEntityId:
+            description: Identifier in the external application
+            type: string
+            x-ngsi:
+              type: Property
+        type: object
+      type: array
+      x-ngsi:
+        type: Property
+    seeAlso:
+      description: list of uri pointing to additional resources about the item
+      oneOf:
+        - items:
+            format: uri
+            type: string
+          minItems: 1
+          type: array
+        - format: uri
+          type: string
+      x-ngsi:
+        type: Property
+    source:
+      description: A sequence of characters giving the original source of the entity data as a URL. Recommended to be the fully qualified domain name of the source provider, or the URL to the source object
+      type: string
+      x-ngsi:
+        type: Property
+    type:
+      description: NGSI Entity Type. It has to be AgriManagementZone
+      enum:
+        - AgriManagementZone
+      type: string
+      x-ngsi:
+        type: Property
+    unit:
+      description: Units of meanValue. UN/CEFACT common code, as in DeviceMeasurement
+      type: string
+      x-ngsi:
+        model: https://schema.org/Text
+        type: Property
+    variableAttribute:
+      description: Name of the variable used to delineate the zone, for example NDVI or elevation
+      type: string
+      x-ngsi:
+        model: https://schema.org/Text
+        type: Property
+    zoneClass:
+      description: Enum:'low, medium, high'. Relative class of the zone for the variable used to delineate it
+      enum:
+        - low
+        - medium
+        - high
+      type: string
+      x-ngsi:
+        type: Property
+    zoneLabel:
+      description: Human readable label of the zone within its parcel, for example Z1 or Block A
+      type: string
+      x-ngsi:
+        model: https://schema.org/Text
+        type: Property
+    zoneRank:
+      description: Display order of the zone among the zones of the same run, starting at 1
+      minimum: 1
+      type: number
+      x-ngsi:
+        model: https://schema.org/Integer
+        type: Property
+    zoningMethod:
+      description: Enum:'manual, vegetationIndex, terrain, topographicWetness, soilSurvey, yieldMap, other'. Method used to delineate the zone
+      enum:
+        - manual
+        - vegetationIndex
+        - terrain
+        - topographicWetness
+        - soilSurvey
+        - yieldMap
+        - other
+      type: string
+      x-ngsi:
+        type: Property
+    zoningRunId:
+      description: Identifier shared by all the zones produced by the same zoning run. A new run replaces the zones of the previous one
+      type: string
+      x-ngsi:
+        model: https://schema.org/Text
+        type: Property
+  required:
+    - id
+    - type
+    - location
+    - hasAgriParcel
+  type: object
+  x-derived-from: ''
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-license-url: https://github.com/smart-data-models/dataModel.Agrifood/blob/master/AgriManagementZone/LICENSE.md
+  x-model-schema: https://smart-data-models.github.io/dataModel.Agrifood/AgriManagementZone/schema.json
+  x-model-tags: agrifood, sampling
+  x-version: 0.0.1

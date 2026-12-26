@@ -1,0 +1,2 @@
+"id", "type", "location__coordinates__0", "location__coordinates__1", "hasAgriParcel", "hasAgriCrop", "agroVocConcept", "variety", "plantCode", "datePlanted", "plantStatus", "height", "trunkPerimeter", "crownDiameter", "rowNumber", "positionInRow", "trunkPerimeterHeight"
+"urn:ngsi-ld:AgriPlant:demo-olive-001", "AgriPlant", "-2.9972", "40.0023", "urn:ngsi-ld:AgriParcel:demo-parcel-001", "urn:ngsi-ld:AgriCrop:demo-olive-crop", "http://aims.fao.org/aos/agrovoc/c_5339", "Arbequina", "T-001", "2000-03-15", "alive", "4.2", "95", "3.8", "3", "12", "0.5"

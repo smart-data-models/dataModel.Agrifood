@@ -1,0 +1,133 @@
+---
+# Copyleft (c) 2022 Contributors to Smart Data Models initiative
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Agrifood/AgriPlant/swagger.yaml
+info:
+  title: AgriPlant
+  description: An individual plant (tree, vine or shrub) identified and located in the field and kept over time, for example a marked olive tree that is sampled every year. The plantation as a whole is described by AgriCrop and AgriParcel; AgriPlant does not replace them.
+  version: 0.0.1
+externalDocs:
+  description: AgriPlant data model
+  url: https://github.com/smart-data-models/dataModel.Agrifood/tree/master/AgriPlant
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getAgriPlantEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - AgriPlant
+      responses:
+        '200':
+          description: OK
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/AgriPlant'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Agrifood/AgriPlant/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:AgriPlant:demo-olive-001
+                    type: AgriPlant
+                    location:
+                      type: Point
+                      coordinates:
+                      - -2.9972
+                      - 40.0023
+                    hasAgriParcel: urn:ngsi-ld:AgriParcel:demo-parcel-001
+                    hasAgriCrop: urn:ngsi-ld:AgriCrop:demo-olive-crop
+                    agroVocConcept: http://aims.fao.org/aos/agrovoc/c_5339
+                    variety: Arbequina
+                    plantCode: T-001
+                    datePlanted: '2000-03-15'
+                    plantStatus: alive
+                    height: 4.2
+                    trunkPerimeter: 95
+                    crownDiameter: 3.8
+                    rowNumber: 3
+                    positionInRow: 12
+                    trunkPerimeterHeight: 0.5
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Agrifood/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Agrifood/AgriPlant/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:AgriPlant:demo-olive-001
+                    type: AgriPlant
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -2.9972
+                        - 40.0023
+                    hasAgriParcel:
+                      type: Relationship
+                      object: urn:ngsi-ld:AgriParcel:demo-parcel-001
+                    hasAgriCrop:
+                      type: Relationship
+                      object: urn:ngsi-ld:AgriCrop:demo-olive-crop
+                    agroVocConcept:
+                      type: Property
+                      value: http://aims.fao.org/aos/agrovoc/c_5339
+                    variety:
+                      type: Property
+                      value: Arbequina
+                    plantCode:
+                      type: Property
+                      value: T-001
+                    datePlanted:
+                      type: Property
+                      value:
+                        '@type': Date
+                        '@value': '2000-03-15'
+                    plantStatus:
+                      type: Property
+                      value: alive
+                    height:
+                      type: Property
+                      value: 4.2
+                    trunkPerimeter:
+                      type: Property
+                      value: 95
+                    crownDiameter:
+                      type: Property
+                      value: 3.8
+                    rowNumber:
+                      type: Property
+                      value: 3
+                    positionInRow:
+                      type: Property
+                      value: 12
+                    trunkPerimeterHeight:
+                      type: Property
+                      value: 0.5
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Agrifood/master/context.jsonld
+components:
+  schemas:
+    AgriPlant:
+      $ref: https://smart-data-models.github.io/dataModel.Agrifood/AgriPlant/model.yaml#/AgriPlant

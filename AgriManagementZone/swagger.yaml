@@ -1,0 +1,125 @@
+---
+# Copyleft (c) 2022 Contributors to Smart Data Models initiative
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Agrifood/AgriManagementZone/swagger.yaml
+info:
+  title: AgriManagementZone
+  description: A zone inside an agricultural parcel, either drawn by hand (for example an experimental design) or derived by a method such as vegetation index clustering, terrain or topographic wetness. All the zones produced by one zoning run share a run identifier and together partition the parcel.
+  version: 0.0.1
+externalDocs:
+  description: AgriManagementZone data model
+  url: https://github.com/smart-data-models/dataModel.Agrifood/tree/master/AgriManagementZone
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getAgriManagementZoneEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - AgriManagementZone
+      responses:
+        '200':
+          description: OK
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/AgriManagementZone'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Agrifood/AgriManagementZone/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:AgriManagementZone:demo-zone-01
+                    type: AgriManagementZone
+                    location:
+                      type: Polygon
+                      coordinates:
+                      - - - -2.999
+                          - 40.001
+                        - - -2.995
+                          - 40.001
+                        - - -2.995
+                          - 40.004
+                        - - -2.999
+                          - 40.004
+                        - - -2.999
+                          - 40.001
+                    hasAgriParcel: urn:ngsi-ld:AgriParcel:demo-parcel-001
+                    zoningMethod: manual
+                    zoningRunId: demo-run-2026-01
+                    dateZoned: '2026-03-01T10:00:00Z'
+                    zoneLabel: Z1
+                    zoneRank: 1
+                    area: 113150
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Agrifood/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Agrifood/AgriManagementZone/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:AgriManagementZone:demo-zone-01
+                    type: AgriManagementZone
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Polygon
+                        coordinates:
+                        - - - -2.999
+                            - 40.001
+                          - - -2.995
+                            - 40.001
+                          - - -2.995
+                            - 40.004
+                          - - -2.999
+                            - 40.004
+                          - - -2.999
+                            - 40.001
+                    hasAgriParcel:
+                      type: Relationship
+                      object: urn:ngsi-ld:AgriParcel:demo-parcel-001
+                    zoningMethod:
+                      type: Property
+                      value: manual
+                    zoningRunId:
+                      type: Property
+                      value: demo-run-2026-01
+                    dateZoned:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2026-03-01T10:00:00Z'
+                    zoneLabel:
+                      type: Property
+                      value: Z1
+                    zoneRank:
+                      type: Property
+                      value: 1
+                    area:
+                      type: Property
+                      value: 113150
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Agrifood/master/context.jsonld
+components:
+  schemas:
+    AgriManagementZone:
+      $ref: https://smart-data-models.github.io/dataModel.Agrifood/AgriManagementZone/model.yaml#/AgriManagementZone
